@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孟德尔《植物杂交实验》精读网页 · Experiments on Plant Hybrids</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="icon-btn mobile-only" id="btnToggleToc" aria-label="打开目录" title="打开目录">☰ 目录</button>
+        <div class="brand-logo" aria-hidden="true">🌱</div>
+        <div class="brand-text">
+          <div class="brand-title">孟德尔《植物杂交实验》精读</div>
+          <div class="brand-sub">Experiments on Plant Hybrids (1865 / 2016 GENETICS)</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="font-controls" role="group" aria-label="字号调节">
+          <button class="ctrl-btn" id="btnFontDec" title="缩小正文字号">A-</button>
+          <button class="ctrl-btn" id="btnFontReset" title="默认字号">A</button>
+          <button class="ctrl-btn" id="btnFontInc" title="放大正文字号">A+</button>
+        </div>
+        <button class="ctrl-btn active" id="btnToggleHighlight" title="开启或关闭生词淡黄色高亮">
+          <span class="dot-yellow"></span> 生词高亮
+        </button>
+        <button class="ctrl-btn" id="btnToggleAllZh" title="一键展开或收起全部段落中文大意">
+          📖 展开全部大意
+        </button>
+        <a class="ctrl-btn pdf-link" href="2016_Mendel_Abbott_Fairbanks_Experiments_on_Plant_Hybrids_Genetics.pdf" target="_blank" rel="noopener" title="在新标签页查看原始 PDF">
+          📄 原版 PDF
+        </a>
+        <button class="icon-btn mobile-only vocab-mobile-btn" id="btnToggleVocab" aria-label="打开生词本">
+          📒 生词本 <span class="badge" id="mobileVocabCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <!-- 移动端遮罩 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- 三栏主体布局 -->
+  <div class="layout">
+    <!-- 左侧目录栏 -->
+    <aside class="sidebar sidebar-left" id="tocSidebar" aria-label="论文章节目录">
+      <div class="sidebar-header">
+        <h2>📑 论文目录</h2>
+        <button class="close-drawer-btn mobile-only" id="btnCloseToc" aria-label="关闭目录">✕</button>
+      </div>
+      <nav class="toc-nav" id="tocNav">
+        <!-- JS 动态渲染 -->
+      </nav>
+      <div class="sidebar-footer toc-stats" id="tocStats">
+        <!-- JS 动态填充 -->
+      </div>
+    </aside>
+
+    <!-- 中间论文精读区 -->
+    <main class="reader-main" id="readerMain">
+      <!-- 论文封面头部 -->
+      <section class="paper-hero" id="paperHero">
+        <div class="hero-kicker">GENETICS · PERSPECTIVES · CLASSIC PAPER READER</div>
+        <h1 class="hero-title-en" id="heroTitleEn">Experiments on Plant Hybrids</h1>
+        <p class="hero-title-zh" id="heroTitleZh">《植物杂交实验》—— 现代遗传学奠基论文</p>
+        <div class="hero-meta" id="heroMeta"></div>
+
+        <div class="quickstart-card">
+          <div class="quickstart-title">👋 第一次读英文学术论文？30 秒上手指南</div>
+          <ul class="quickstart-list">
+            <li><span class="sample-hl">淡黄色高亮词</span> 均为超出高中/四级难度的生词或遗传/植物学术语，<strong>直接点击</strong>即可弹出音标和结合当前语境的中文解释。</li>
+            <li>每个章节开头配有 <strong>🌱 新手导读</strong>，先用大白话帮你抓住整节重点；每个英文段落下方都有 <strong>📖 看中文大意</strong> 折叠按钮，看不懂随时展开对照。</li>
+            <li>你点过的每一个生词都会<strong>自动收录到右侧生词本</strong>（刷新页面不会丢失），方便考前复习或一键导出笔记。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 正文章节容器 -->
+      <div id="paperContent">
+        <!-- JS 动态渲染 13 个章节 -->
+      </div>
+
+      <footer class="reader-footer">
+        <p>纯静态本地论文阅读器 · 无需任何外部 API 或登录 · 原始文献：Scott Abbott &amp; Daniel J. Fairbanks (2016), <em>GENETICS</em>, 204(2), 407–422 (CC BY 4.0).</p>
+      </footer>
+    </main>
+
+    <!-- 右侧生词本 -->
+    <aside class="sidebar sidebar-right" id="vocabSidebar" aria-label="个人生词本">
+      <div class="sidebar-header">
+        <h2>📒 我的生词本 <span class="badge" id="vocabCount">0</span></h2>
+        <button class="close-drawer-btn mobile-only" id="btnCloseVocab" aria-label="关闭生词本">✕</button>
+      </div>
+
+      <div class="vocab-toolbar">
+        <input type="search" id="vocabSearch" class="vocab-search" placeholder="搜索已收录生词或中文..." aria-label="搜索生词本" />
+        <div class="vocab-tabs" role="tablist">
+          <button class="vtab active" data-filter="all" role="tab">全部</button>
+          <button class="vtab" data-filter="learning" role="tab">学习中</button>
+          <button class="vtab" data-filter="mastered" role="tab">已掌握</button>
+        </div>
+      </div>
+
+      <div class="vocab-list" id="vocabList">
+        <!-- JS 动态渲染 -->
+      </div>
+
+      <div class="sidebar-footer vocab-actions">
+        <button class="action-btn primary" id="btnExportVocab" title="导出为 Markdown 复习清单">⬇ 导出笔记</button>
+        <button class="action-btn danger" id="btnClearVocab" title="清空生词本">🗑 清空</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 点击生词弹出卡片 -->
+  <div class="vocab-popover" id="vocabPopover" role="dialog" aria-modal="false" aria-hidden="true">
+    <div class="popover-header">
+      <div class="popover-word-wrap">
+        <span class="popover-word" id="popWord"></span>
+        <span class="popover-lemma" id="popLemma"></span>
+      </div>
+      <button class="popover-close" id="popClose" aria-label="关闭卡片">✕</button>
+    </div>
+    <div class="popover-phonetic-row">
+      <span class="popover-ipa" id="popIpa"></span>
+      <span class="popover-pos" id="popPos"></span>
+      <span class="popover-tag" id="popTag"></span>
+    </div>
+    <div class="popover-meaning-box">
+      <div class="popover-label">核心释义</div>
+      <div class="popover-meaning" id="popMeaning"></div>
+    </div>
+    <div class="popover-context-box">
+      <div class="popover-label">结合本句语境</div>
+      <div class="popover-context" id="popContext"></div>
+    </div>
+    <div class="popover-footer">
+      <span class="popover-saved-status" id="popStatus">✓ 已自动加入生词本</span>
+      <button class="popover-master-btn" id="popMasterBtn">标为已掌握</button>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 数据与应用脚本（全部纯本地静态加载） -->
+  <script src="paper-data.js"></script>
+  <script src="vocab-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
