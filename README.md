@@ -7,7 +7,7 @@
 部署到 GitHub Pages 后，可通过以下地址直接访问：
 
 ```text
-https://ryansatsuki.github.io/Paper-Reader/
+https://ryansatsuki.github.io/Paper-Reader/paper-reader
 ```
 
 也可以直接下载本项目，**双击 `index.html`** 在浏览器中完全离线阅读。
